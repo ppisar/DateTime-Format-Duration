@@ -1,6 +1,6 @@
 Revision history for DateTime-Format-Duration
 
-{{$NEXT}}
+1.05    2026-05-31 18:27:42Z
     - fix handling of DateTime::* subclasses (thanks, Matthias Bethke!)
     - use strict, warnings everywhere
 
