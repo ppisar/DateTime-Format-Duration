@@ -8,10 +8,11 @@ use DateTime::Duration;
 
 use constant MAX_NANOSECONDS => 1000000000;  # 1E9 = almost 32 bits
 use strict;
+use warnings;
 
 use Scalar::Util 'blessed';
-require Exporter;
-our @ISA = qw/Exporter/;
+use Exporter 'import';
+
 our @EXPORT_OK = qw/strpduration strfduration/;
 our %EXPORT_TAGS = (ALL => [qw/strpduration strfduration/]);
 
@@ -209,7 +210,7 @@ sub parse_duration_as_deltas {
     my ( $centuries,$years,   $months,
          $weeks,    $days,    $hours,
          $minutes,  $seconds, $nanoseconds
-       );
+       ) = (0)x9;
 
     # Variables for DateTime
     my ( $Years, $Months,  $Days,
