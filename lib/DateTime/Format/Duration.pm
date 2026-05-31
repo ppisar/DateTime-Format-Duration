@@ -16,7 +16,7 @@ use Exporter 'import';
 our @EXPORT_OK = qw/strpduration strfduration/;
 our %EXPORT_TAGS = (ALL => [qw/strpduration strfduration/]);
 
-our $VERSION = '1.05';
+our $VERSION = '1.06';
 
 #---------------------------------------------------------------------------
 # CONSTRUCTORS
