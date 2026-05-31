@@ -1,17 +1,19 @@
-# Before `make install' is performed this script should be runnable with
-# `make test'. After `make install' it should work as `perl 1.t'
-
-package My::Datetime;
-use parent 'DateTime';
-
-package My::Duration;
-use parent 'DateTime::Duration';
-
-package main;
+use strict;
 use warnings;
+
+{
+  package My::Datetime;
+  use parent 'DateTime';
+}
+
+{
+  package My::Duration;
+  use parent 'DateTime::Duration';
+}
+
 use DateTime::Format::Duration;
 
-use Test::More tests => 3;
+use Test::More 0.88;
 use Test::Fatal;
 
 my $dur = My::Duration->new( hours => 24, minutes => 60 );
@@ -34,3 +36,5 @@ is(
     undef,
     "DateTime subclasses accepted as base"
 );
+
+done_testing;
