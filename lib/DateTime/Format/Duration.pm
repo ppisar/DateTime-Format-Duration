@@ -204,7 +204,7 @@ sub parse_duration {
 sub parse_duration_as_deltas {
     my ( $self, $time_string ) = @_;
 
-    local $^W = undef;
+    local $^W = 0;
 
     # Variables from the parser
     my ( $centuries,$years,   $months,
